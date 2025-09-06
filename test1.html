@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <title>Product List</title>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">MyShop</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <div class="container mt-4">
+    <div class="row row-cols-1 row-cols-md-3 g-4" id="product-row">
+      <!-- Products will load here -->
+    </div>
+  </div>
+  <footer class="bg-dark text-white text-center text-lg-start mt-5">
+  <div class="container p-4">
+    <div class="row">
+      <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
+        <h5 class="text-uppercase">MyShop</h5>
+        <p>
+          The best online store for your needs. We provide quality products at affordable prices.
+        </p>
+      </div>
+
+      <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+        <h5 class="text-uppercase">Links</h5>
+        <ul class="list-unstyled mb-0">
+          <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Products</a></li>
+          <li><a href="#" class="text-white text-decoration-none">About</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+        <h5 class="text-uppercase">Follow us</h5>
+        <ul class="list-unstyled mb-0">
+          <li><a href="#" class="text-white text-decoration-none">Facebook</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Instagram</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center p-3 bg-secondary">
+    © 2025 MyShop | All Rights Reserved
+  </div>
+</footer>
+
+
+  <script>
+    async function fetchData() {
+         const res=await fetch("https://fakestoreapi.com/products");
+         const data=await res.json();
+         const row=document.getElementById("product-row");
+         row.innerHTML="";
+         data.forEach(product => {
+            const col=document.createElement('div');
+            col.className="col";
+            col.innerHTML=`
+            
+              <div class="card h-100 shadow-sm">
+                    <img src="${product.image}" class="card-img-top p-3" style="height:200px; object-fit:contain;" alt="${product.title}">
+                    <div class="card-body">
+                      <h5 class="card-title">${product.title}</h5>
+                      <p class="card-text">${product.description.substring(0, 100)}...</p>
+                      <p class="fw-bold text-primary">$${product.price}</p>
+                    </div>
+            </div>
+            `;
+            row.appendChild(col);
+         });
+        
+    }
+     fetchData();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // async function fetchAPI() {
+    //   try {
+    //     const res = await fetch('https://fakestoreapi.com/products');  
+    //     const data = await res.json(); 
+    //     const row = document.getElementById('product-row');
+    //     row.innerHTML = ""; // clear old content
+
+    //     data.forEach(product => {
+    //       const col = document.createElement('div');
+    //       col.className = "col";
+
+    //       col.innerHTML = `
+    //         <div class="card h-100 shadow-sm">
+    //           <img src="${product.image}" class="card-img-top p-3" style="height:200px; object-fit:contain;" alt="${product.title}">
+    //           <div class="card-body">
+    //             <h5 class="card-title">${product.title}</h5>
+    //             <p class="card-text">${product.description.substring(0, 100)}...</p>
+    //             <p class="fw-bold text-primary">$${product.price}</p>
+    //           </div>
+    //         </div>
+    //       `;
+    //       row.appendChild(col);
+    //     });
+
+    //   } catch (error) {
+    //     console.error("Error fetching products:", error); 
+    //   }
+    // }
+
+    // fetchAPI();
+  </script>
+</body>
+</html>
